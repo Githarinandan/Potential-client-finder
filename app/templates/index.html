@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="A focused workspace for discovering, reviewing and qualifying business leads.">
+<title>LeadScout — Prospecting workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side">
+    <a class="brand" href="#overview" aria-label="LeadScout home"><span class="logo" aria-hidden="true"><span></span></span><div><b>LeadScout</b><small>Prospecting workspace</small></div></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="nav" aria-label="Main navigation">
+      <button data-page="overview" class="on"><span class="nav-icon">◫</span>Overview</button>
+      <button data-page="find"><span class="nav-icon">⌕</span>Find leads</button>
+      <button data-page="leads"><span class="nav-icon">▤</span>All leads</button>
+      <button data-page="history"><span class="nav-icon">◷</span>Search history</button>
+      <div class="nav-label nav-space">PREFERENCES</div>
+      <button data-page="templates"><span class="nav-icon">✎</span>Message templates</button>
+      <button data-page="settings"><span class="nav-icon">⚙</span>Settings</button>
+    </nav>
+    <div class="side-bottom"><div class="privacy-mark"><span>✓</span><div><b>Your review comes first</b><small>Drafts stay drafts until you choose to send.</small></div></div><div class="side-foot">LEADSCOUT · BUSINESS DEVELOPMENT</div></div>
+  </aside>
+  <main>
+    <header class="top"><div class="top-left"><button id="menu" class="ghost" aria-label="Open navigation">☰</button><span class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></span></div><div class="top-right"><span class="secure"><i></i> Private workspace</span><div id="cfg" class="cfg"><span class="status-dot"></span><span>Checking connection…</span></div></div></header>
+
+    <section id="p-overview" class="page">
+      <div class="page-heading"><div><p class="eyebrow">YOUR PIPELINE, AT A GLANCE</p><h1>Good to see you.</h1><p class="subhead">A clear view of the businesses you’ve found and qualified.</p></div><button class="primary" data-go="find"><span>＋</span> Find new leads</button></div>
+      <div class="section-label"><h2>Pipeline snapshot</h2><span>Across your workspace</span></div>
+      <div class="stats" id="stats"></div>
+      <div class="section-label recent-heading"><div><h2>Recent searches</h2><p>Your latest prospecting activity</p></div><button class="text-button" data-go="history">View search history <span>→</span></button></div>
+      <div id="recent" class="card list"></div>
+      <div class="quote-card"><span class="quote-mark">“</span><div><p>Good outreach starts with good research.</p><small>Find the right fit. Review the details. Start a thoughtful conversation.</small></div><span class="quote-spark">✳</span></div>
+    </section>
+
+    <section id="p-find" class="page" hidden>
+      <div class="page-heading"><div><p class="eyebrow">DISCOVERY</p><h1>Find the right businesses.</h1><p class="subhead">Set your criteria and let the agent research publicly available business information.</p></div></div>
+      <div class="two find-layout">
+        <form id="form" class="card form-card"><div class="card-heading"><span class="step-icon">01</span><div><h2>Search criteria</h2><p>Tell us who you’re looking for.</p></div></div>
+          <label>Business category<input name="industry" required minlength="2" placeholder="e.g. Beauty salons"></label>
+          <label>Location<input name="location" required minlength="2" placeholder="e.g. Ambattur, Chennai, India"></label>
+          <label>Number of leads<input name="lead_count" type="number" min="1" max="50" value="10"></label>
+          <label>Target business profile<textarea name="target_profile" rows="2" placeholder="Small businesses that may need a professional website"></textarea></label>
+          <label>Additional search keywords <span class="optional">Optional</span><input name="keywords" placeholder="ladies, bridal, unisex"></label>
+          <div class="form-divider"></div><div class="card-heading compact"><span class="step-icon pale">02</span><div><h2>Outreach direction</h2><p>Shape a relevant first message.</p></div></div>
+          <label>Outreach purpose<textarea name="purpose" rows="2" placeholder="Introduce freelance website development services"></textarea></label>
+          <div class="row"><label>Message tone<select name="tone"><option>professional and friendly</option><option>warm and casual</option><option>formal</option><option>direct and brief</option></select></label><label>Message length<select name="length"><option>short</option><option>medium</option></select></label></div>
+          <label>Custom message instructions<textarea name="custom_instructions" rows="2" placeholder="Offer a free 15-minute call"></textarea></label>
+          <label class="check demo-check"><input type="checkbox" name="demo_mode"><span><b>Use demo data</b><small>Synthetic examples only. No web search is performed.</small></span></label>
+          <button class="primary start-button" id="start"><span>✦</span> Start prospecting</button>
+          <p class="hint form-footnote">Sender details for message drafts are managed in <a href="#settings" data-go="settings">Settings</a>.</p>
+        </form>
+        <div class="card activity-card" id="run"><div class="card-heading activity-heading"><span class="activity-orb">✦</span><div><h2>Research activity</h2><p>Follow each step as it happens.</p></div><span class="live-label"><i></i> LIVE</span></div>
+          <div class="activity-empty" id="run-empty"><div class="empty-illustration"><span>⌕</span><i></i><b></b></div><h3>Ready when you are</h3><p>Your agent’s research trail will appear here once you start a search.</p><div class="activity-note"><span>✓</span> Every lead includes its source for review</div></div>
+          <div id="run-body" hidden><div class="progress-meta"><span>Search progress</span><span id="progress-label">Working…</span></div><div class="bar"><i id="bar"></i></div><div class="counts" id="counts"></div><div id="log" class="log" aria-live="polite"></div><div class="row activity-actions"><button class="ghost" id="cancel">Cancel search</button><a class="ghost btn" id="goleads" href="#leads" hidden>View leads <span>→</span></a></div></div>
+          <div class="activity-footer"><span>◈</span> Research uses publicly available business information.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="p-leads" class="page" hidden>
+      <div class="page-heading"><div><p class="eyebrow">YOUR PROSPECTS</p><h1>All leads</h1><p class="subhead">Review business details, verify sources and organize your next steps.</p></div></div>
+      <div class="filters card"><div class="search-field"><span>⌕</span><input id="f-q" placeholder="Search name, website, phone" aria-label="Search leads"></div><input id="f-loc" placeholder="Location"><input id="f-ind" placeholder="Industry"><select id="f-ver"><option value="">Any verification</option><option value="verified">Verified</option><option value="partially_verified">Partially verified</option><option value="unverified">Unverified</option></select><select id="f-ph"><option value="">Any phone status</option><option value="true">Has valid phone</option><option value="false">No valid phone</option></select><select id="f-sort"><option value="score_desc">Highest score</option><option value="score_asc">Lowest score</option><option value="newest">Newest</option><option value="name">Name</option></select><label class="check demo-filter"><input type="checkbox" id="f-demo" checked><span>Show demo records</span></label></div>
+      <div class="bulk"><div class="selection-info"><span class="selection-icon">✓</span><span id="sel-count">0 selected</span></div><div class="bulk-actions"><button class="ghost" id="exp-sel">Export selected</button><button class="primary" id="exp-all"><span>↓</span> Download Excel</button><button class="ghost" id="exp-demo">Demo workbook</button></div></div>
+      <div class="tablewrap card"><table id="tbl"><thead><tr><th><input type="checkbox" id="sel-all" aria-label="Select all"></th><th>Business</th><th>Phone</th><th>Location</th><th>Verification</th><th>Score</th><th>Outreach</th><th></th></tr></thead><tbody></tbody></table></div><p class="empty" id="leads-empty" hidden>No leads match. Run a search from Find Leads or loosen the filters.</p>
+    </section>
+
+    <section id="p-history" class="page" hidden><div class="page-heading"><div><p class="eyebrow">ACTIVITY</p><h1>Search history</h1><p class="subhead">A record of your prospecting runs and their results.</p></div></div><div id="hist" class="card list history-list"></div></section>
+
+    <section id="p-templates" class="page" hidden><div class="page-heading"><div><p class="eyebrow">PERSONALIZE</p><h1>Message templates</h1><p class="subhead">Keep your reusable guidance close at hand.</p></div></div>
+      <div class="card template-card"><div class="card-heading"><span class="step-icon">✎</span><div><h2>Your instructions</h2><p>Save wording guidance to use in future searches.</p></div></div><p class="hint template-hint">Applying a template fills the custom message instructions on Find Leads. Your final drafts remain yours to review.</p><div class="template-compose"><label>Template name<input id="tpl-name" placeholder="e.g. Friendly local introduction"></label><label>Instructions<textarea id="tpl-text" rows="4" placeholder="Keep it under 70 words. Mention local salons. Offer a free demo."></textarea></label><button class="primary" id="tpl-save">＋ Save template</button></div><div class="list template-list" id="tpl-list"></div></div>
+    </section>
+
+    <section id="p-settings" class="page" hidden><div class="page-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Settings</h1><p class="subhead">Set the sender details used to personalize message drafts.</p></div></div>
+      <div class="two settings-layout"><form class="card form-card" id="profile"><div class="card-heading"><span class="step-icon">✦</span><div><h2>Sender profile</h2><p>These details help make each draft sound like you.</p></div></div><label>Sender introduction<textarea name="sender_intro" rows="2" placeholder="Hi, I'm Priya, a freelance web developer in Chennai."></textarea></label><label>Services offered<textarea name="services" rows="2" placeholder="Simple, fast websites with WhatsApp booking"></textarea></label><label>Call to action<input name="cta" placeholder="Would you like a quick look at a sample?"></label><label>Portfolio or website URL<input name="portfolio_url" type="url" placeholder="https://yourwebsite.com"></label><label>Contact details<input name="contact_details" placeholder="Email or business phone"></label><button class="primary">Save sender profile</button><p class="hint" id="saved" aria-live="polite"></p></form>
+      <div class="card system-card"><div class="card-heading"><span class="step-icon pale">◈</span><div><h2>Connection status</h2><p>Services available to your workspace.</p></div></div><div id="sysinfo"></div><div class="privacy-panel"><span>▣</span><div><b>Credentials stay private</b><p>API keys live in the server’s environment file and are never sent to your browser.</p></div></div></div></div>
+    </section>
+  </main>
+</div>
+<aside id="drawer" class="drawer" hidden aria-label="Lead details"><div class="drawer-in" id="drawer-in"></div></aside>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
